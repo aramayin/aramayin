@@ -6,6 +6,8 @@ import android.view.*
 import android.graphics.*
 import android.content.*
 import androidx.appcompat.app.AppCompatActivity
+import android.app.AlertDialog
+import android.content.DialogInterface
 
 class MainActivity : AppCompatActivity() {
     lateinit var content: LinearLayout
@@ -70,9 +72,11 @@ class MainActivity : AppCompatActivity() {
             b.setOnClickListener{
                 AlertDialog.Builder(this).setTitle(f)
                 .setMessage("$f güvenli listededir.\nFavorilere ekleyip acil durumda arayacağın kişiler rehberine eklemek ister misin?")
-                .setPositiveButton("⭐ Favorilere Ekle"){_,_->
-                    favs.add(f); prefs.edit().putStringSet("favs", favs).apply()
-                    Toast.makeText(this, "$f favorilere eklendi", Toast.LENGTH_SHORT).show()
+                .setPositiveButton("⭐ Favorilere Ekle", DialogInterface.OnClickListener { _, _ ->
+    favs.add(f)
+    prefs.edit().putStringSet("favs", favs).apply()
+    Toast.makeText(this, "$f favorilere eklendi", Toast.LENGTH_SHORT).show()
+})
                 }
                 .setNegativeButton("Kapat", null).show()
             }
