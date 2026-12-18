@@ -10,7 +10,6 @@
 
     <application
         android:label="Aramayın!"
-        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.Aramayin">
         
     <activity
