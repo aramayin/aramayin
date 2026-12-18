@@ -2,9 +2,11 @@ package com.aramayin.app
 
 import android.app.AlertDialog
 import android.content.DialogInterface
+import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -17,9 +19,18 @@ class MainActivity : AppCompatActivity() {
     lateinit var content: LinearLayout
     lateinit var prefs: SharedPreferences
     var favs = mutableSetOf<String>()
-    var beyaz = arrayListOf("Demirdöküm","Arçelik","Bosch","Vestel","Baymak","Beko","LG","Samsung")
-    var kara = arrayListOf("0850 123 45 67 - Şüpheli Arama","0850 999 88 77 - Şüpheli Arama")
-    var bilinmeyen = arrayListOf("0532 111 22 33","0212 444 55 66")
+    var beyaz = arrayListOf(
+        "Demirdöküm|0850 222 18 33",
+        "Arçelik|0850 210 08 88",
+        "Bosch|0850 250 08 88",
+        "Vestel|0850 222 41 23",
+        "Baymak|0850 250 18 88",
+        "Beko|0850 210 08 88",
+        "LG|0850 222 54 54",
+        "Samsung|0850 222 07 26"
+    )
+    var kara = arrayListOf("0850 123 45 67|Şüpheli Arama", "0850 999 88 77|Şüpheli Arama")
+    var bilinmeyen = arrayListOf("0532 111 22 33", "0212 444 55 66")
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -35,16 +46,16 @@ class MainActivity : AppCompatActivity() {
         val nav = LinearLayout(this)
         nav.orientation = LinearLayout.HORIZONTAL
         nav.setBackgroundColor(Color.parseColor("#F1F1F1"))
-        val tabs = listOf("Anasayfa","Beyaz Liste","Kara Liste","Favoriler","Bilinmeyen")
+        val tabs = listOf("Ev","Beyaz","Kara","Favoriler","Bilinmeyen")
         for(t in tabs){
             val btn = Button(this)
             btn.text = t
             btn.textSize = 11f
             btn.setBackgroundColor(Color.TRANSPARENT)
             btn.setOnClickListener {
-                if(t=="Anasayfa") showHome()
-                if(t=="Beyaz Liste") showBeyaz()
-                if(t=="Kara Liste") showKara()
+                if(t=="Ev") showHome()
+                if(t=="Beyaz") showBeyaz()
+                if(t=="Kara") showKara()
                 if(t=="Favoriler") showFav()
                 if(t=="Bilinmeyen") showBilinmeyen()
             }
@@ -56,22 +67,50 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun clear(){ content.removeAllViews() }
-
     fun title(s:String){
         val t = TextView(this); t.text = s; t.textSize = 24f; t.setTypeface(null, Typeface.BOLD); content.addView(t)
     }
-
     fun text(s:String){
         val t = TextView(this); t.text = s; t.textSize = 16f; t.setPadding(0,12,0,12); content.addView(t)
     }
-
     fun btn(s:String, l:()->Unit){
         val b = Button(this); b.text = s; b.setOnClickListener{ l() }; content.addView(b)
     }
-
     fun card(s:String, bg:String){
         val t = TextView(this); t.text = s; t.textSize = 16f; t.setPadding(28,28,28,28); t.setBackgroundColor(Color.parseColor(bg))
         val p = LinearLayout.LayoutParams(-1,-2); p.setMargins(0,12,0,12); content.addView(t,p)
+    }
+    fun ara(numara:String){
+        val i = Intent(Intent.ACTION_DIAL)
+        i.data = Uri.parse("tel:" + numara.replace(" ",""))
+        startActivity(i)
+    }
+    fun isimAl(s:String): String { return s.split("|").getOrElse(0){s} }
+    fun numaraAl(s:String): String { return s.split("|").getOrElse(1){""} }
+
+    fun silOnay(baslik:String, mesaj:String, onayla:()->Unit){
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(baslik)
+        builder.setMessage(mesaj)
+        builder.setPositiveButton("Evet, Sil", DialogInterface.OnClickListener { _, _ -> onayla() })
+        builder.setNegativeButton("Vazgeç", null)
+        builder.show()
+    }
+
+    fun firmaDialog(item:String){
+        val isim = isimAl(item)
+        val num = numaraAl(item)
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(isim)
+        builder.setMessage(isim + "\nNumara: " + num + "\n\nNe yapmak istersin?")
+        builder.setPositiveButton("📞 Ara", DialogInterface.OnClickListener { _, _ -> ara(num) })
+        builder.setNeutralButton("⭐ Favorilere Ekle", DialogInterface.OnClickListener { _, _ ->
+            favs.add(item)
+            prefs.edit().putStringSet("favs", favs).apply()
+            Toast.makeText(this, isim + " favorilere eklendi", Toast.LENGTH_SHORT).show()
+        })
+        builder.setNegativeButton("Kapat", null)
+        builder.show()
     }
 
     fun showHome(){
@@ -88,53 +127,75 @@ class MainActivity : AppCompatActivity() {
 
     fun showBeyaz(){
         clear(); title("Beyaz Liste")
-        text("Güvenli firmalar. Tıklayınca açılır:")
+        text("Güvenli firmalar. Tıkla, numarası çıksın, ara:")
         for(f in beyaz){
-            val b = Button(this); b.text = f
-            b.setOnClickListener {
-                val builder = AlertDialog.Builder(this)
-                builder.setTitle(f)
-                builder.setMessage(f + " güvenli listededir. Favorilere eklemek ister misin?")
-                builder.setPositiveButton("Favorilere Ekle", DialogInterface.OnClickListener { _, _ ->
-                    favs.add(f)
-                    prefs.edit().putStringSet("favs", favs).apply()
-                    Toast.makeText(this, f + " favorilere eklendi", Toast.LENGTH_SHORT).show()
-                })
-                builder.setNegativeButton("Kapat", null)
-                builder.show()
-            }
+            val b = Button(this); b.text = isimAl(f) + "\n" + numaraAl(f)
+            b.setOnClickListener { firmaDialog(f) }
             content.addView(b)
+            btn("🗑️ " + isimAl(f) + " Sil"){
+                silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
+                    beyaz.remove(f); showBeyaz()
+                }
+            }
         }
         text("Yeni firma ekle:")
-        val et = EditText(this); et.hint = "Firma adı yaz"; content.addView(et)
+        val etIsim = EditText(this); etIsim.hint = "Firma adı (örn: Vaillant)"; content.addView(etIsim)
+        val etNum = EditText(this); etNum.hint = "Numarası (örn: 0850 222 11 22)"; content.addView(etNum)
         btn("Beyaz Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){ beyaz.add(et.text.toString().trim()); showBeyaz() }
+            val isim = etIsim.text.toString().trim()
+            val num = etNum.text.toString().trim()
+            if(isim.isNotEmpty() && num.isNotEmpty()){ beyaz.add(isim + "|" + num); showBeyaz() }
+            else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
     }
 
     fun showKara(){
         clear(); title("Kara Liste")
         text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
-        for(k in kara) card(k, "#FFEBEE")
-        val et = EditText(this); et.hint = "Engellenecek numara yaz"; content.addView(et)
+        for(k in kara){
+            card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
+            btn("🗑️ " + numaraAl(k) + " Kara Listeden Çıkar"){
+                silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
+                    kara.remove(k); showKara()
+                }
+            }
+        }
+        text("Engellenecek numara ekle:")
+        val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
         btn("Kara Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + " - Şüpheli Arama"); showKara() }
+            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); showKara() }
         }
     }
 
     fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
         text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
-        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden Favorilere Ekle ye bas.")
-        for(f in favs) card(f + " - Acil durumda ara", "#E8F5E9")
+        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
+        for(f in favs){
+            card(isimAl(f) + "\n" + numaraAl(f) + " - Acil durumda ara", "#E8F5E9")
+            btn("📞 " + isimAl(f) + " Ara"){ ara(numaraAl(f)) }
+            btn("🗑️ " + isimAl(f) + " Favorilerden Çıkar"){
+                silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
+                    favs.remove(f)
+                    prefs.edit().putStringSet("favs", favs).apply()
+                    showFav()
+                }
+            }
+        }
     }
 
     fun showBilinmeyen(){
         clear(); title("Bilinmeyen Numaralar")
-        text("Sarı uyarı ile gösterilir:")
-        for(n in bilinmeyen) card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
-        btn("Bu numarayı Kara Listeye Ekle"){
-            if(bilinmeyen.isNotEmpty()){ kara.add(bilinmeyen[0] + " - Şüpheli Arama"); Toast.makeText(this, "Kara listeye eklendi", Toast.LENGTH_SHORT).show() }
+        text("Sarı uyarı ile gösterilir. Hangisini kara listeye almak istiyorsan onun butonuna bas:")
+        for(n in bilinmeyen){
+            card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
+            btn("⛔ " + n + " Kara Listeye Ekle"){
+                kara.add(n + "|Şüpheli Arama")
+                bilinmeyen.remove(n)
+                Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
+                showBilinmeyen()
+            }
+            btn("📞 " + n + " Ara"){ ara(n) }
         }
     }
 }
