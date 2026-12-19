@@ -151,7 +151,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         for(f in sirali){
             satir(isimAl(f) + "\n" + numaraAl(f), { firmaDialog(f) }, {
                 silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
-                    beyaz.remove(f); showBeyaz()
+                    beyaz.remove(f); kaydet(); showBeyaz()
                 }
             })
         }
@@ -174,7 +174,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
             card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
             btn("🗑️ " + numaraAl(k) + " Kara Listeden Çıkar"){
                 silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
-                    kara.remove(k); showKara()
+                    kara.remove(k); kaydet(); showKara()
                 }
             }
         }
