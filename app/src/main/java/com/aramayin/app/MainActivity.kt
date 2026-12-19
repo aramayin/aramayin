@@ -47,7 +47,6 @@ content.setPadding(32,32,32,32)
 scroll.addView(content)
 root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         content.setPadding(32,32,32,32)
-        root.addView(content, LinearLayout.LayoutParams(-1,0,1f))
         val nav = LinearLayout(this)
         nav.orientation = LinearLayout.HORIZONTAL
         nav.setBackgroundColor(Color.parseColor("#F1F1F1"))
