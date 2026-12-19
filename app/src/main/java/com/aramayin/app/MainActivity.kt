@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.widget.ScrollView
 
 class MainActivity : AppCompatActivity() {
     lateinit var content: LinearLayout
@@ -39,8 +40,12 @@ class MainActivity : AppCompatActivity() {
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
         root.setBackgroundColor(Color.WHITE)
-        content = LinearLayout(this)
-        content.orientation = LinearLayout.VERTICAL
+        val scroll = ScrollView(this)
+content = LinearLayout(this)
+content.orientation = LinearLayout.VERTICAL
+content.setPadding(32,32,32,32)
+scroll.addView(content)
+root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         content.setPadding(32,32,32,32)
         root.addView(content, LinearLayout.LayoutParams(-1,0,1f))
         val nav = LinearLayout(this)
