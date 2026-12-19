@@ -113,30 +113,43 @@ class MainActivity : AppCompatActivity() {
         builder.show()
     }
 
+    // Satır: solda firma butonu, sağda küçük ❌
+    fun satir(solYazi:String, solTik:()->Unit, silTik:()->Unit){
+        val row = LinearLayout(this)
+        row.orientation = LinearLayout.HORIZONTAL
+        val bSol = Button(this)
+        bSol.text = solYazi
+        bSol.setOnClickListener { solTik() }
+        row.addView(bSol, LinearLayout.LayoutParams(0,-2,1f))
+        val bSil = Button(this)
+        bSil.text = "❌"
+        bSil.setOnClickListener { silTik() }
+        row.addView(bSil, LinearLayout.LayoutParams(140,-2))
+        content.addView(row)
+    }
+
     fun showHome(){
         clear(); title("Aramayın!")
         text("Gelen aramalar renklere göre gösterilir:")
         card("KIRMIZI - Kara Liste / Şüpheli Arama - Engellenir", "#FFEBEE")
         card("SARI - Bilinmeyen Numara - Dikkatli ol, sarı uyarı", "#FFFDE7")
         card("YEŞİL - Beyaz Liste / Güvenli - Servis, kargo, favoriler", "#E8F5E9")
-        text("PRO SÜRÜM")
-        text("Pro ile: Sınırsız engelleme, gelişmiş spam veritabanı, acil durum rehberi yedeği ve reklamsız kullanım.")
-        btn("Favorilerimi Gör"){ showFav() }
         btn("Beyaz Listeyi Gör"){ showBeyaz() }
+        btn("Kara Listeyi Gör"){ showKara() }
+        btn("Bilinmeyen Numaraları Gör"){ showBilinmeyen() }
+        btn("Favorilerimi Gör"){ showFav() }
     }
 
     fun showBeyaz(){
         clear(); title("Beyaz Liste")
-        text("Güvenli firmalar. Tıkla, numarası çıksın, ara:")
-        for(f in beyaz){
-            val b = Button(this); b.text = isimAl(f) + "\n" + numaraAl(f)
-            b.setOnClickListener { firmaDialog(f) }
-            content.addView(b)
-            btn("🗑️ " + isimAl(f) + " Sil"){
+        text("Güvenli firmalar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
+        val sirali = beyaz.sortedBy { isimAl(it).lowercase() }
+        for(f in sirali){
+            satir(isimAl(f) + "\n" + numaraAl(f), { firmaDialog(f) }, {
                 silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
                     beyaz.remove(f); showBeyaz()
                 }
-            }
+            })
         }
         text("Yeni firma ekle:")
         val etIsim = EditText(this); etIsim.hint = "Firma adı (örn: Vaillant)"; content.addView(etIsim)
@@ -152,7 +165,8 @@ class MainActivity : AppCompatActivity() {
     fun showKara(){
         clear(); title("Kara Liste")
         text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
-        for(k in kara){
+        val sirali = kara.sortedBy { numaraAl(it) }
+        for(k in sirali){
             card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
             btn("🗑️ " + numaraAl(k) + " Kara Listeden Çıkar"){
                 silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
@@ -169,18 +183,17 @@ class MainActivity : AppCompatActivity() {
 
     fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
-        text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
+        text("A'dan Z'ye sıralı. Ara için isme bas, silmek için ❌ ye bas:")
         if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
-        for(f in favs){
-            card(isimAl(f) + "\n" + numaraAl(f) + " - Acil durumda ara", "#E8F5E9")
-            btn("📞 " + isimAl(f) + " Ara"){ ara(numaraAl(f)) }
-            btn("🗑️ " + isimAl(f) + " Favorilerden Çıkar"){
+        val sirali = favs.sortedBy { isimAl(it).lowercase() }
+        for(f in sirali){
+            satir(isimAl(f) + "\n" + numaraAl(f), { ara(numaraAl(f)) }, {
                 silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
                     favs.remove(f)
                     prefs.edit().putStringSet("favs", favs).apply()
                     showFav()
                 }
-            }
+            })
         }
     }
 
