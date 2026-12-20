@@ -195,9 +195,15 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         }
         text("Engellenecek numara ekle:")
         val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
-        btn("Kara Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); kaydet(); u
-    fun showFav(){
+                btn("Kara Listeye Ekle"){
+            if(et.text.toString().trim().isNotEmpty()){
+                kara.add(et.text.toString().trim() + "|Engellenecek")
+                kaydet(); showKara()
+            }
+        }
+    }
+        
+        fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
         text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
         if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
