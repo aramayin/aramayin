@@ -161,7 +161,12 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         btn("🚨 112 Acil Ara"){ ara("112") }
         card("GÜNÜN UYARISI\nResmi numaralar dahil kimseye şifre, güvenlik kodu, onay kodu, banka şifrenizi, kart şifrenizi vermeyin.", "#E8F5E9")
     }
-
+fun formatNo(no: String): String {
+    val s = no.filter { it.isDigit() }
+    return if (s.length == 11)
+        s.substring(0,4) + " " + s.substring(4,7) + " " + s.substring(7,9) + " " + s.substring(9,11)
+    else no
+}
     fun showBeyaz(){
         clear(); title("Beyaz Liste")
         text("Güvenli firmalar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
