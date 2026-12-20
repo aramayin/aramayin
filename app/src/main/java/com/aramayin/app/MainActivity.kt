@@ -58,7 +58,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         val nav = LinearLayout(this)
         nav.orientation = LinearLayout.HORIZONTAL
         nav.setBackgroundColor(Color.parseColor("#F1F1F1"))
-        val tabs = listOf("Ev","Beyaz","Kara","Favoriler","Bilinmeyen")
+        val tabs = listOf("Ev","Beyaz","Kara","Favori","Belirsiz")
         for(t in tabs){
             val btn = Button(this)
             btn.text = t
@@ -68,8 +68,8 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
                 if(t=="Ev") showHome()
                 if(t=="Beyaz") showBeyaz()
                 if(t=="Kara") showKara()
-                if(t=="Favoriler") showFav()
-                if(t=="Bilinmeyen") showBilinmeyen()
+                if(t=="Favori") showFav()
+                if(t=="Belirsiz") showBilinmeyen()
             }
             nav.addView(btn, LinearLayout.LayoutParams(0,-2,1f))
         }
