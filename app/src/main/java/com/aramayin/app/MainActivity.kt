@@ -79,7 +79,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
             nav.addView(btn, LinearLayout.LayoutParams(0,-2,1f))
         }
         root.addView(nav)
-        setContentView(root)ö
+        setContentView(root)
         showHome()
     }
     fun kaydet(){
