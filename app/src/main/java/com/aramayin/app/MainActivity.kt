@@ -37,6 +37,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(b)
         prefs = getSharedPreferences("aramayin", MODE_PRIVATE)
         favs = prefs.getStringSet("favs", mutableSetOf())!!.toMutableSet()
+        val beyazKayitli = prefs.getStringSet("beyaz", null)
+if(beyazKayitli != null) beyaz = ArrayList(beyazKayitli)
+
+val karaKayitli = prefs.getStringSet("kara", null)
+if(karaKayitli != null) kara = ArrayList(karaKayitli)
+
+val bilinmeyenKayitli = prefs.getStringSet("bilinmeyen", null)
+if(bilinmeyenKayitli != null) bilinmeyen = ArrayList(bilinmeyenKayitli)
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
         root.setBackgroundColor(Color.WHITE)
@@ -69,7 +77,14 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         setContentView(root)
         showHome()
     }
-
+    fun kaydet(){
+    prefs.edit()
+        .putStringSet("beyaz", beyaz.toSet())
+        .putStringSet("kara", kara.toSet())
+        .putStringSet("bilinmeyen", bilinmeyen.toSet())
+        .putStringSet("favs", favs)
+        .apply()
+}
     fun clear(){ content.removeAllViews() }
     fun title(s:String){
         val t = TextView(this); t.text = s; t.textSize = 24f; t.setTypeface(null, Typeface.BOLD); content.addView(t)
