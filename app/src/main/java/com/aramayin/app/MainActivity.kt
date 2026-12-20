@@ -232,26 +232,31 @@ altBar.addView(ekleBtn)
 }
 
 fun showKara(){
-        clear(); title("Kara Liste")
-        text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
-        val sirali = kara.sortedBy { numaraAl(it) }
-        for(k in sirali){
-            card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
-            btn("🗑️ " + numaraAl(k) + " Kara Listeden Çıkar"){
-                silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
-                   kara.remove(k); kaydet(); showKara()
-                }
-            }
+    clear(); title("Kara Liste")
+    text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
+
+    text("Engellenecek numara ekle:")
+    val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
+    btn("Kara Listeye Ekle"){
+        if(et.text.toString().trim().isNotEmpty()){
+            kara.add(et.text.toString().trim() + "|Engellenecek")
+            kaydet(); showKara()
         }
-        text("Engellenecek numara ekle:")
-        val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
-                btn("Kara Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){
-                kara.add(et.text.toString().trim() + "|Engellenecek")
+    }
+
+    val sirali = kara.sortedBy { numaraAl(it) }
+    for(k in sirali){
+        card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
+        btn("❌ Kara Listeden Çıkar"){
+            silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
+                kara.remove(k)
+                // Bilinmeyen'den gelen numara geri Bilinmeyen'e dönsün, silinmesin
+                bilinmeyen.add(numaraAl(k) + "|Bilinmeyen")
                 kaydet(); showKara()
             }
         }
     }
+}
         
         fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
