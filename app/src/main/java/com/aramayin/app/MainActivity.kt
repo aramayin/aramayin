@@ -251,7 +251,7 @@ fun showKara(){
             silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
                 kara.remove(k)
                 // Bilinmeyen'den gelen numara geri Bilinmeyen'e dönsün, silinmesin
-                bilinmeyen.add(numaraAl(k) + "|Bilinmeyen")
+                bilinmeyen.add(numaraAl(k))
                 kaydet(); showKara()
             }
         }
