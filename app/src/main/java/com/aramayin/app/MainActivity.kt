@@ -174,8 +174,8 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
             })
         }
         text("Yeni firma ekle:")
-        val etIsim = EditText(this); etIsim.hint = "Firma adı (örn: Vaillant)"; content.addView(etIsim)
-        val etNum = EditText(this); etNum.hint = "Numarası (örn: 0850 222 11 22)"; content.addView(etNum)
+        val etIsim = EditText(this); etIsim.hint = "Firma Adı"; content.addView(etIsim)
+        val etNum = EditText(this); etNum.hint = "Firma Numarası"; content.addView(etNum)
         btn("Beyaz Listeye Ekle"){
             val isim = etIsim.text.toString().trim()
             val num = etNum.text.toString().trim()
