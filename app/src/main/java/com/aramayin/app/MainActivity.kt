@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         "LG|0850 222 54 54",
         "Samsung|0850 222 07 26"
     )
-    var kara = arrayListOf("Şüpheli Arama|0850 123 45 67", ...)
+    var kara = arrayListOf("Şüpheli Arama|0850 123 45 67", "Şüpheli Arama|0850 999 88 77")
     var bilinmeyen = arrayListOf("0532 111 22 33", "0212 444 55 66")
 
     override fun onCreate(b: Bundle?) {
