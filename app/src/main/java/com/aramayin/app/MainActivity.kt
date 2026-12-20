@@ -178,7 +178,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         val etNum = EditText(this); etNum.hint = "Firma Numarası"; content.addView(etNum)
         btn("Beyaz Listeye Ekle"){
             val isim = etIsim.text.toString().trim()
-            val num = etNum.text.toString().trim()
+            val num = formatNo(etNum.text.toString().trim())
             if(isim.isNotEmpty() && num.isNotEmpty()){ beyaz.add(isim + "|" + num); kaydet(); showBeyaz() }
             else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
