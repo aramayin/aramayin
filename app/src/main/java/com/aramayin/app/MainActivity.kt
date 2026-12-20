@@ -176,7 +176,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         btn("Beyaz Listeye Ekle"){
             val isim = etIsim.text.toString().trim()
             val num = etNum.text.toString().trim()
-            if(isim.isNotEmpty() && num.isNotEmpty()){ beyaz.add(isim + "|" + num); showBeyaz() }
+            if(isim.isNotEmpty() && num.isNotEmpty()){ beyaz.add(isim + "|" + num); kaydet(); showBeyaz() }
             else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
     }
@@ -196,7 +196,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         text("Engellenecek numara ekle:")
         val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
         btn("Kara Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); showKara() }
+            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); kaydet(); showKara() }
         }
     }
 
