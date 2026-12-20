@@ -184,7 +184,7 @@ fun formatNo(no: String): String {
             })
         }
         
-    }val ekleBtn = Button(this)
+    val ekleBtn = Button(this)
 ekleBtn.text = "➕ Yeni Firma Ekle"
 ekleBtn.textSize = 18f
 ekleBtn.setOnClickListener {
@@ -207,8 +207,9 @@ ekleBtn.setOnClickListener {
         .show()
 }
 altBar.addView(ekleBtn)
+}
 
-    fun showKara(){
+fun showKara(){
         clear(); title("Kara Liste")
         text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
         val sirali = kara.sortedBy { numaraAl(it) }
