@@ -189,45 +189,11 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
             card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
             btn("🗑️ " + numaraAl(k) + " Kara Listeden Çıkar"){
                 silOnay("Kara Listeden Çıkarılsın mı?", numaraAl(k) + " artık engellenmeyecek. Emin misin?"){
-                    kara.remove(k); kaydet(); showKara()
+                   kara.remove(k); kaydet(); showKara()
                 }
             }
         }
         text("Engellenecek numara ekle:")
         val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
         btn("Kara Listeye Ekle"){
-            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); kaydet(); showKara() }
-        }
-    }
-
-    fun showFav(){
-        clear(); title("Favoriler - Acil Rehberim")
-        text("A'dan Z'ye sıralı. Ara için isme bas, silmek için ❌ ye bas:")
-        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
-        val sirali = favs.sortedBy { isimAl(it).lowercase() }
-        for(f in sirali){
-            satir(isimAl(f) + "\n" + numaraAl(f), { ara(numaraAl(f)) }, {
-                silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
-                    favs.remove(f)
-                    prefs.edit().putStringSet("favs", favs).apply()
-                    showFav()
-                }
-            })
-        }
-    }
-
-    fun showBilinmeyen(){
-        clear(); title("Bilinmeyen Numaralar")
-        text("Sarı uyarı ile gösterilir. Hangisini kara listeye almak istiyorsan onun butonuna bas:")
-        for(n in bilinmeyen){
-            card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
-            btn("⛔ " + n + " Kara Listeye Ekle"){
-                kara.add(n + "|Şüpheli Arama")
-                bilinmeyen.remove(n)
-                Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
-                showBilinmeyen()
-            }
-            btn("📞 " + n + " Ara"){ ara(n) }
-        }
-    }
-}
+            if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); kaydet(); u
