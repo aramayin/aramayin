@@ -18,6 +18,7 @@ import android.widget.ScrollView
 
 class MainActivity : AppCompatActivity() {
     lateinit var content: LinearLayout
+    lateinit var altBar: LinearLayout
     lateinit var prefs: SharedPreferences
     var favs = mutableSetOf<String>()
     var beyaz = arrayListOf(
@@ -53,6 +54,10 @@ content = LinearLayout(this)
 content.orientation = LinearLayout.VERTICAL
 content.setPadding(32,32,32,32)
 scroll.addView(content)
+altBar = LinearLayout(this)
+altBar.orientation = LinearLayout.VERTICAL
+altBar.setPadding(32,8,32,8)
+root.addView(altBar)
 root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         content.setPadding(32,32,32,32)
         val nav = LinearLayout(this)
@@ -85,7 +90,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         .putStringSet("favs", favs)
         .apply()
 }
-    fun clear(){ content.removeAllViews() }
+    fun clear(){ content.removeAllViews(); altBar.removeAllViews() }
     fun title(s:String){
         val t = TextView(this); t.text = s; t.textSize = 24f; t.setTypeface(null, Typeface.BOLD); content.addView(t)
     }
@@ -178,16 +183,30 @@ fun formatNo(no: String): String {
                 }
             })
         }
-        text("Yeni firma ekle:")
-        val etIsim = EditText(this); etIsim.hint = "Firma Adı"; content.addView(etIsim)
-        val etNum = EditText(this); etNum.hint = "Firma Numarası"; content.addView(etNum)
-        btn("Beyaz Listeye Ekle"){
+        
+    }val ekleBtn = Button(this)
+ekleBtn.text = "➕ Yeni Firma Ekle"
+ekleBtn.textSize = 18f
+ekleBtn.setOnClickListener {
+    val form = LinearLayout(this)
+    form.orientation = LinearLayout.VERTICAL
+    form.setPadding(48,24,48,8)
+    val etIsim = EditText(this); etIsim.hint = "Firma Adı"; form.addView(etIsim)
+    val etNum = EditText(this); etNum.hint = "Firma Numarası"; form.addView(etNum)
+    AlertDialog.Builder(this)
+        .setTitle("Yeni Firma Ekle")
+        .setView(form)
+        .setPositiveButton("Ekle") { _, _ ->
             val isim = etIsim.text.toString().trim()
             val num = formatNo(etNum.text.toString().trim())
-            if(isim.isNotEmpty() && num.isNotEmpty()){ beyaz.add(isim + "|" + num); kaydet(); showBeyaz() }
-            else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
+            if(isim.isNotEmpty() && num.isNotEmpty()){
+                beyaz.add(isim + "|" + num); kaydet(); showBeyaz()
+            } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
-    }
+        .setNegativeButton("Vazgeç", null)
+        .show()
+}
+altBar.addView(ekleBtn)
 
     fun showKara(){
         clear(); title("Kara Liste")
