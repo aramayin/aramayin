@@ -167,7 +167,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         text("Güvenli firmalar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
         val sirali = beyaz.sortedBy { isimAl(it).lowercase() }
         for(f in sirali){
-            satir(isimAl(f) + "\n" + numaraAl(f), { firmaDialog(f) }, {
+            satir(isimAl(f) + "\n" + formatNo(numaraAl(f)),{ firmaDialog(f) }, {
                 silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
                     beyaz.remove(f); kaydet(); showBeyaz()
                 }
