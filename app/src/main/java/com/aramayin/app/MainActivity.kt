@@ -197,3 +197,36 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
         btn("Kara Listeye Ekle"){
             if(et.text.toString().trim().isNotEmpty()){ kara.add(et.text.toString().trim() + "|Şüpheli Arama"); kaydet(); u
+    fun showFav(){
+        clear(); title("Favoriler - Acil Rehberim")
+        text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
+        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
+        for(f in favs){
+            card(isimAl(f) + "\n" + numaraAl(f) + " - Acil durumda ara", "#E8F5E9")
+            btn("📞 " + isimAl(f) + " Ara"){ ara(numaraAl(f)) }
+            btn("🗑️ " + isimAl(f) + " Favorilerden Çıkar"){
+                silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
+                    favs.remove(f)
+                    prefs.edit().putStringSet("favs", favs).apply()
+                    kaydet(); showFav()
+                }
+            }
+        }
+    }
+
+    fun showBilinmeyen(){
+        clear(); title("Bilinmeyen Numaralar")
+        text("Sarı uyarı ile gösterilir. Hangisini kara listeye almak istiyorsan onun butonuna bas:")
+        for(n in bilinmeyen){
+            card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
+            btn("⛔ " + n + " Kara Listeye Ekle"){
+                kara.add(n + "|Şüpheli Arama")
+                bilinmeyen.remove(n)
+                kaydet()
+                Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
+                showBilinmeyen()
+            }
+            btn("📞 " + n + " Ara"){ ara(n) }
+        }
+    }
+}
