@@ -281,7 +281,7 @@ fun showKara(){
         for(n in bilinmeyen){
             card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
             btn("⛔ " + n + " Kara Listeye Ekle"){
-                kara.add(n + "|Şüpheli Arama")
+                kara.add("Şüpheli Arama|" + n)
                 bilinmeyen.remove(n)
                 kaydet()
                 Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
