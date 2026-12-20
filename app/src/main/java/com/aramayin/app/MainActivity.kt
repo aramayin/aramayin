@@ -79,7 +79,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
             nav.addView(btn, LinearLayout.LayoutParams(0,-2,1f))
         }
         root.addView(nav)
-        setContentView(root)
+        setContentView(root)ö
         showHome()
     }
     fun kaydet(){
@@ -175,14 +175,26 @@ fun formatNo(no: String): String {
     fun showBeyaz(){
         clear(); title("Beyaz Liste")
         text("Güvenli firmalar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
-        val sirali = beyaz.sortedBy { isimAl(it).lowercase() }
-        for(f in sirali){
-            satir(isimAl(f) + "\n" + formatNo(numaraAl(f)),{ firmaDialog(f) }, {
-                silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
-                    beyaz.remove(f); kaydet(); showBeyaz()
-                }
-            })
-        }
+        val listeKutu = LinearLayout(this)
+listeKutu.orientation = LinearLayout.VERTICAL
+content.addView(listeKutu)
+fun doldur(filtre: String){
+    listeKutu.removeAllViews()
+    val eski = content
+    content = listeKutu
+    val sirali = beyaz.filter { it.contains(filtre, true) }
+        .sortedBy { isimAl(it).lowercase() }
+    for(f in sirali){
+        satir(isimAl(f) + "\n" + formatNo(numaraAl(f)),{ firmaDialog(f) }, {
+            silOnay("Silinsin mi?", isimAl(f) + " beyaz listeden silinsin mi?"){
+                beyaz.remove(f); kaydet(); showBeyaz()
+            }
+        })
+    }
+    if(sirali.isEmpty()) text("Sonuç bulunamadı.")
+    content = eski
+}
+doldur("")
         
     val ekleBtn = Button(this)
 ekleBtn.text = "➕ Yeni Firma Ekle"
