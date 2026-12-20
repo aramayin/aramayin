@@ -195,7 +195,17 @@ fun doldur(filtre: String){
     content = eski
 }
 doldur("")
-        
+    val arama = EditText(this)
+arama.hint = "🔍 Firma ara..."
+arama.textSize = 18f
+arama.addTextChangedListener(object : android.text.TextWatcher {
+    override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+    override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {
+        doldur(s.toString().trim())
+    }
+    override fun afterTextChanged(s: android.text.Editable?) {}
+})
+altBar.addView(arama)    
     val ekleBtn = Button(this)
 ekleBtn.text = "➕ Yeni Firma Ekle"
 ekleBtn.textSize = 18f
