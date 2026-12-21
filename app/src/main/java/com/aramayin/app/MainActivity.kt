@@ -32,6 +32,12 @@ class MainActivity : AppCompatActivity() {
         "Samsung|0850 222 07 26"
     )
     var kara = arrayListOf<String>()
+
+    fun numaraFormatla(n: String): String {
+    val t = n.filter { it.isDigit() }
+    if (t.length != 11) return n
+    return t.substring(0,4) + " " + t.substring(4,7) + " " + t.substring(7,9) + " " + t.substring(9,11)
+}
     var bilinmeyen = arrayListOf("0532 111 22 33", "0212 444 55 66")
 
     override fun onCreate(b: Bundle?) {
