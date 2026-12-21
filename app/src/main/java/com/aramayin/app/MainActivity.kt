@@ -245,7 +245,7 @@ fun showKara(){
     val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
     btn("Kara Listeye Ekle"){
         if(et.text.toString().trim().isNotEmpty()){
-            kara.add("Engellenecek|" + et.text.toString().trim())
+            kara.add("Engellenecek|" + numaraFormatla(et.text.toString().trim()))
             kaydet(); showKara()
         }
     }
