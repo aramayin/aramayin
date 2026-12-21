@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
     if (t.length != 11) return n
     return t.substring(0,4) + " " + t.substring(4,7) + " " + t.substring(7,9) + " " + t.substring(9,11)
 }
-    var bilinmeyen = arrayListOf("0532 111 22 33", "0212 444 55 66")
+    var bilinmeyen = arrayListOf<String>()
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
