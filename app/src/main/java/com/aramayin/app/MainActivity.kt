@@ -97,7 +97,7 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         .apply()
 }
     fun normNo(s: String): String {
-    val d = numaraAl(s).filter { it.isDigit() }
+    val d=(if(s.contains("|")) numaraAl(s) else s).filter{it.isDigit()}
     return if (d.length > 10) d.takeLast(10) else d
 }
 fun kayitliListe(no: String, haric: String = ""): String? {
