@@ -96,6 +96,19 @@ root.addView(scroll, LinearLayout.LayoutParams(-1,0,1f))
         .putStringSet("favs", favs)
         .apply()
 }
+    fun normNo(s: String): String {
+    val d = numaraAl(s).filter { it.isDigit() }
+    return if (d.length > 10) d.takeLast(10) else d
+}
+fun kayitliListe(no: String, haric: String = ""): String? {
+    val n = normNo(no)
+    if (n.isEmpty()) return null
+    if (haric != "Beyaz" && beyaz.any { normNo(it) == n }) return "Beyaz Liste"
+    if (haric != "Kara" && kara.any { normNo(it) == n }) return "Kara Liste"
+    if (haric != "Belirsiz" && bilinmeyen.any { normNo(it) == n }) return "Belirsiz"
+    if (haric != "Favori" && favs.any { normNo(it) == n }) return "Favoriler"
+    return null
+}
     fun clear(){ content.removeAllViews(); altBar.removeAllViews() }
     fun title(s:String){
         val t = TextView(this); t.text = s; t.textSize = 24f; t.setTypeface(null, Typeface.BOLD); content.addView(t)
@@ -228,8 +241,10 @@ ekleBtn.setOnClickListener {
             val isim = etIsim.text.toString().trim()
             val num = formatNo(etNum.text.toString().trim())
             if(isim.isNotEmpty() && num.isNotEmpty()){
-                beyaz.add(isim + "|" + num); kaydet(); showBeyaz()
-            } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
+                val mevcutB = kayitliListe(num)
+if (mevcutB != null) { Toast.makeText(this, "Bu numara zaten " + mevcutB + " listesinde kayıtlı", Toast.LENGTH_LONG).show();} else {  }
+                beyaz add(isim + "|" + num); kaydet(); showBeyaz()
+     } } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
         .setNegativeButton("Vazgeç", null)
         .show()
