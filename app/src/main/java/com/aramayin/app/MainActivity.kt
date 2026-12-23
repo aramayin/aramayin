@@ -241,7 +241,7 @@ ekleBtn.setOnClickListener {
             val isim = etIsim.text.toString().trim()
             val num = formatNo(etNum.text.toString().trim())
             if(isim.isNotEmpty() && num.isNotEmpty()){
-                val mevcutB = kayitliListe(num)
+                val mevcutB = kayitliListe(num, "Favori")
 if (mevcutB != null) { Toast.makeText(this, "Bu numara zaten " + mevcutB + " listesinde kayıtlı", Toast.LENGTH_LONG).show();} else {  
                 beyaz.add(isim + "|" + num); kaydet(); showBeyaz()
      } } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
