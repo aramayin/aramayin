@@ -286,16 +286,14 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
         text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
         if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
         for(f in favs){
-            card(isimAl(f) + "\n" + numaraAl(f) + " - Acil durumda ara", "#E8F5E9")
-            btn("📞 " + isimAl(f) + " Ara"){ ara(numaraAl(f)) }
-            btn("🗑️ " + isimAl(f) + " Favorilerden Çıkar"){
-                silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
-                    favs.remove(f)
-                    prefs.edit().putStringSet("favs", favs).apply()
-                    kaydet(); showFav()
-                }
-            }
+    satir(isimAl(f) + "\n" + numaraAl(f),{ ara(numaraAl(f)) },{
+        silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
+            favs.remove(f)
+            prefs.edit().putStringSet("favs", favs).apply()
+            kaydet(); showFav()
         }
+    })
+}
     }
 
     fun showBilinmeyen(){
