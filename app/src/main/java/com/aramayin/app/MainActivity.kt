@@ -264,7 +264,7 @@ fun showKara(){
 if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " listesinde kayıtlı", Toast.LENGTH_LONG).show() } else {
             kara.add("Engellenecek|" + numaraFormatla(et.text.toString().trim()))
             kaydet(); showKara()
-        }
+       } }
     }
 
     val sirali = kara.sortedBy { numaraAl(it) }
