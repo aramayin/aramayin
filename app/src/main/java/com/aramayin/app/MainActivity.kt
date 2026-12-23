@@ -285,7 +285,7 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
         clear(); title("Favoriler - Acil Rehberim")
         text("Beyaz listeden eklediğin, kişileri tıklayıp arayabilirsin:")
         if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
-        for(f in favs){
+        for(f in favs.sortedBy{ isimAl(it).lowercase() }){
     satir(isimAl(f) + "\n" + numaraAl(f),{ ara(numaraAl(f)) },{
         silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
             favs.remove(f)
