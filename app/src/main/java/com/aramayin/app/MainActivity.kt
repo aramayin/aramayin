@@ -283,7 +283,7 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
         
         fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
-        text("Beyaz listeden eklediğin, acil durumda arayacağın kişiler:")
+        text("Beyaz listeden eklediğin, kişileri tıklayıp arayabilirsin:")
         if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
         for(f in favs){
     satir(isimAl(f) + "\n" + numaraAl(f),{ ara(numaraAl(f)) },{
