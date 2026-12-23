@@ -183,7 +183,7 @@ fun kayitliListe(no: String, haric: String = ""): String? {
         btn("Favorilerimi Gör"){ showFav() }
                 card("Bugün rehberinde olmayan\n0 kişiden 0 çağrı aldın", "#FFFDE7")
         btn("🚨 112 Acil Ara"){ ara("112") }
-        card("GÜNÜN UYARISI\nResmi numaralar dahil kimseye şifre, güvenlik kodu, onay kodu, banka şifrenizi, kart şifrenizi vermeyin.", "#E8F5E9")
+        card("GÜNÜN UYARISI\nResmi numaralar dahil kimseye şifre, güvenlik kodu, onay kodu, banka şifrenizi, kart şifrenizi vermeyin!", "#E8F5E9")
     }
 fun formatNo(no: String): String {
     val s = no.filter { it.isDigit() }
