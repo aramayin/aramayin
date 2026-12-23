@@ -260,6 +260,8 @@ fun showKara(){
     val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
     btn("Kara Listeye Ekle"){
         if(et.text.toString().trim().isNotEmpty()){
+            val mevcutK = kayitliListe(et.text.toString())
+if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " listesinde kayıtlı", Toast.LENGTH_LONG).show() } else {
             kara.add("Engellenecek|" + numaraFormatla(et.text.toString().trim()))
             kaydet(); showKara()
         }
