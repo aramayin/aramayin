@@ -170,7 +170,44 @@ fun kayitliListe(no: String, haric: String = ""): String? {
         row.addView(bSil, LinearLayout.LayoutParams(140,-2))
         content.addView(row)
     }
-
+    fun belirsizSatir(yazi:String, waTik:()->Unit, karaTik:()->Unit, beyazTik:()->Unit, rehberTik:()->Unit, araTik:()->Unit){
+    val ust = Button(this)
+    ust.text = yazi
+    ust.setOnClickListener { waTik() }
+    content.addView(ust)
+    val row = LinearLayout(this)
+    row.orientation = LinearLayout.HORIZONTAL
+    val ikonlar = listOf("⛔" to karaTik, "✅" to beyazTik, "👤" to rehberTik, "📞" to araTik)
+    for((ikon,tik) in ikonlar){
+        val b = Button(this)
+        b.text = ikon
+        b.setOnClickListener { tik() }
+        row.addView(b, LinearLayout.LayoutParams(0,-2,1f))
+    }
+    content.addView(row)
+}
+ fun whatsappAc(numara:String){
+    var n = numara.filter { it.isDigit() }
+    if(n.startsWith("0")) n = "90" + n.drop(1)
+    else if(n.length==10) n = "90" + n
+    try{
+        val i = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + n))
+        i.setPackage("com.whatsapp")
+        startActivity(i)
+    }catch(e:Exception){
+        android.widget.Toast.makeText(this, "WhatsApp kullanmıyor", android.widget.Toast.LENGTH_LONG).show()
+    }
+}
+fun rehbereEkle(numara:String){
+    try{
+        val i = android.content.Intent(android.content.Intent.ACTION_INSERT)
+        i.type = android.provider.ContactsContract.Contacts.CONTENT_TYPE
+        i.putExtra(android.provider.ContactsContract.Intents.Insert.PHONE, numara)
+        startActivity(i)
+    }catch(e:Exception){
+        android.widget.Toast.makeText(this, "Rehber açılamadı", android.widget.Toast.LENGTH_LONG).show()
+    }
+}  
     fun showHome(){
         clear(); title("Aramayın!")
         text("Gelen aramalar renklere göre gösterilir:")
@@ -300,15 +337,26 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
         clear(); title("Bilinmeyen Numaralar")
         text("Sarı uyarı ile gösterilir. Hangisini kara listeye almak istiyorsan onun butonuna bas:")
         for(n in bilinmeyen){
-            card(n + " - Şüpheli Arama olabilir, dikkatli ol", "#FFFDE7")
-            btn("⛔ " + n + " Kara Listeye Ekle"){
-                kara.add("Engellenecek|" + numaraFormatla(n))
-                bilinmeyen.remove(n)
-                kaydet()
-                Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
-                showBilinmeyen()
-            }
-            btn("📞 " + n + " Ara"){ ara(n) }
+            belirsizSatir(
+    "❓ Bilinmeyen\n" + n,
+    { whatsappAc(n) },
+    {
+        kara.add("Engellenecek|" + numaraFormatla(n))
+        bilinmeyen.remove(n)
+        kaydet()
+        Toast.makeText(this, n + " kara listeye eklendi", Toast.LENGTH_SHORT).show()
+        showBilinmeyen()
+    },
+    {
+        beyaz.add("Bilinmeyen|" + numaraFormatla(n))
+        bilinmeyen.remove(n)
+        kaydet()
+        Toast.makeText(this, n + " beyaz listeye eklendi", Toast.LENGTH_SHORT).show()
+        showBilinmeyen()
+    },
+    { rehbereEkle(n) },
+    { ara(n) }
+)
         }
     }
 }
