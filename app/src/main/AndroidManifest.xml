@@ -24,7 +24,7 @@
         </activity>
         
         <service
-    android:name=".CallScreenService"
+    android:name=".EngellemeServisi"
     android:permission="android.permission.BIND_SCREENING_SERVICE"
     android:exported="true">
             <intent-filter>
