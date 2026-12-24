@@ -49,7 +49,12 @@ if(beyazKayitli != null) beyaz = ArrayList(beyazKayitli)
 
 val karaKayitli = prefs.getStringSet("kara", null)
 if(karaKayitli != null) kara = ArrayList(karaKayitli)
-
+val rm = getSystemService(android.app.role.RoleManager::class.java)
+if (rm.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING) &&
+    !rm.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
+    startActivityForResult(
+        rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_SCREENING), 42)
+}
 val bilinmeyenKayitli = prefs.getStringSet("bilinmeyen", null)
 if(bilinmeyenKayitli != null) bilinmeyen = ArrayList(bilinmeyenKayitli)
         val root = LinearLayout(this)
