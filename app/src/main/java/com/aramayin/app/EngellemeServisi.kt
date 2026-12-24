@@ -33,8 +33,12 @@ class EngellemeServisi : CallScreeningService() {
             when {
                 beyazKayit != null ->
                     bantGoster(beyazKayit.substringBefore("|") + " arıyor", Color.rgb(46, 125, 50))
-                !rehberdeVar(numara) ->
-                    bantGoster("Şüpheli arama: $numara", Color.rgb(230, 126, 34))
+                !rehberdeVar(numara) -> {
+    bantGoster("Şüpheli arama: $numara", Color.rgb(230, 126, 34))
+    val bilinmeyen = HashSet(prefs.getStringSet("bilinmeyen", emptySet()) ?: emptySet())
+    bilinmeyen.add("Bilinmeyen|$numara")
+    prefs.edit().putStringSet("bilinmeyen", bilinmeyen).apply()
+}
             }
         }
 
