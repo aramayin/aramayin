@@ -62,6 +62,7 @@ if (rm.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING) &&
         }
         val bilinmeyenKayitli = prefs.getStringSet("bilinmeyen", null)
 if(bilinmeyenKayitli != null) bilinmeyen = ArrayList(bilinmeyenKayitli)
+        kaydet()
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
         root.setBackgroundColor(Color.WHITE)
