@@ -54,8 +54,13 @@ if (rm.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING) &&
     !rm.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
     startActivityForResult(
         rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_SCREENING), 42)
-}
-val bilinmeyenKayitli = prefs.getStringSet("bilinmeyen", null)
+        }
+        if (!android.provider.Settings.canDrawOverlays(this)) {
+            startActivity(Intent(
+                android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                android.net.Uri.parse("package:$packageName")))
+        }
+        val bilinmeyenKayitli = prefs.getStringSet("bilinmeyen", null)
 if(bilinmeyenKayitli != null) bilinmeyen = ArrayList(bilinmeyenKayitli)
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
