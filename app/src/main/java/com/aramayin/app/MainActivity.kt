@@ -116,7 +116,6 @@ fun kayitliListe(no: String, haric: String = ""): String? {
     if (n.isEmpty()) return null
     if (haric != "Beyaz" && beyaz.any { normNo(it) == n }) return "Beyaz Liste"
     if (haric != "Kara" && kara.any { normNo(it) == n }) return "Kara Liste"
-    if (haric != "Belirsiz" && bilinmeyen.any { normNo(it) == n }) return "Belirsiz"
     if (haric != "Favori" && favs.any { normNo(it) == n }) return "Favoriler"
     return null
 }
@@ -289,9 +288,12 @@ ekleBtn.setOnClickListener {
             val isim = etIsim.text.toString().trim()
             val num = formatNo(etNum.text.toString().trim())
             if(isim.isNotEmpty() && num.isNotEmpty()){
-                val mevcutB = kayitliListe(num, "Favori")
-if (mevcutB != null) { Toast.makeText(this, "Bu numara zaten " + mevcutB + " listesinde kayıtlı", Toast.LENGTH_LONG).show();} else {  
-                beyaz.add(isim + "|" + num); kaydet(); showBeyaz()
+                val mevcutB = kayitliListe(num, "Beyaz")
+ if (mevcutB != null) { Toast.makeText(...) }
+else {
+    bilinmeyen.removeAll { normNo(it) == normNo(num) }
+    beyaz.removeAll { normNo(it) == normNo(num) }  
+    beyaz.add(isim + "|" + num); kaydet(); showBeyaz()
      } } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_SHORT).show()
         }
         .setNegativeButton("Vazgeç", null)
@@ -303,18 +305,35 @@ altBar.addView(ekleBtn)
 fun showKara(){
     clear(); title("Kara Liste")
     text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
-
-    text("Engellenecek numara ekle:")
-    val et = EditText(this); et.hint = "Numara yaz"; content.addView(et)
-    btn("Kara Listeye Ekle"){
-        if(et.text.toString().trim().isNotEmpty()){
-            val mevcutK = kayitliListe(et.text.toString())
-if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " listesinde kayıtlı", Toast.LENGTH_LONG).show() } else {
-            kara.add("Engellenecek|" + numaraFormatla(et.text.toString().trim()))
-            kaydet(); showKara()
-       } }
-    }
-
+val ekleBtn = Button(this)
+ekleBtn.text = "+ Kara Listeye Ekle"
+ekleBtn.textSize = 18f
+ekleBtn.setOnClickListener {
+    val form = LinearLayout(this)
+    form.orientation = LinearLayout.VERTICAL
+    form.setPadding(48,24,48,8)
+    val etIsim = EditText(this); etIsim.hint = "İsim"; form.addView(etIsim)
+    val etNum = EditText(this); etNum.hint = "Numara"; form.addView(etNum)
+    AlertDialog.Builder(this)
+        .setTitle("Kara Listeye Ekle")
+        .setView(form)
+        .setPositiveButton("Ekle") { _, _ ->
+            val isim = etIsim.text.toString().trim()
+            val num = formatNo(etNum.text.toString().trim())
+            if(isim.isNotEmpty() && num.isNotEmpty()){
+                val mevcutK = kayitliListe(num, "Kara")
+                if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten $mevcutK listesinde", Toast.LENGTH_LONG).show() }
+                else {
+                    bilinmeyen.removeAll { normNo(it) == normNo(num) }
+                    kara.removeAll { normNo(it) == normNo(num) }
+                    kara.add(isim + "|" + num); kaydet(); showKara()
+                }
+            } else Toast.makeText(this, "İsim ve numara ikisini de yaz", Toast.LENGTH_LONG).show()
+        }
+        .setNegativeButton("Vazgeç", null)
+        .show()
+}
+content.addView(ekleBtn)
     val sirali = kara.sortedBy { numaraAl(it) }
     for(k in sirali){
         card(numaraAl(k) + " - " + isimAl(k), "#FFEBEE")
