@@ -335,7 +335,7 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
 
     fun showBilinmeyen(){
         clear(); title("Bilinmeyen Numaralar")
-        text("Sarı uyarı ile gösterilir. Hangisini kara listeye almak istiyorsan onun butonuna bas:")
+        text("Numarayı tıkla whatsupp'da gör. Diğer seçenekler için butonları kullan:")
         for(n in bilinmeyen){
             belirsizSatir(
     "❓ Bilinmeyen\n" + n,
