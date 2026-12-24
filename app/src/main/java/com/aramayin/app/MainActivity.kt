@@ -340,7 +340,7 @@ if (mevcutK != null) { Toast.makeText(this, "Bu numara zaten " + mevcutK + " lis
 
     fun showBilinmeyen(){
         clear(); title("Bilinmeyen Numaralar")
-        text("Numarayı tıkla whatsupp'da gör. Diğer seçenekler için butonları kullan:")
+        text("Numarayı tıkla WhatsApp'da gör. Diğer seçenekler için butonları kullan:")
         for(n in bilinmeyen){
             belirsizSatir(
     "❓ Bilinmeyen\n" + n,
