@@ -289,7 +289,7 @@ ekleBtn.setOnClickListener {
             val num = formatNo(etNum.text.toString().trim())
             if(isim.isNotEmpty() && num.isNotEmpty()){
                 val mevcutB = kayitliListe(num, "Beyaz")
- if (mevcutB != null) { Toast.makeText(...) }
+ if (mevcutB != null) { Toast.makeText(this, "Bu numara zaten " + mevcutB + " listesinde", Toast.LENGTH_LONG).show() }
 else {
     bilinmeyen.removeAll { normNo(it) == normNo(num) }
     beyaz.removeAll { normNo(it) == normNo(num) }  
