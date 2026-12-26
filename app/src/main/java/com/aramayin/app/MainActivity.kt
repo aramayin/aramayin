@@ -278,7 +278,8 @@ fun rehbereEkle(numara:String){
         card("YEŞİL - Beyaz Liste / Güvenli - Servis, kargo, favoriler", "#E8F5E9")
         btn("Beyaz Listeyi Gör"){ showBeyaz() }
         btn("Kara Listeyi Gör"){ showKara() }
-        btn("Bilinmeyen Numaraları Gör"){ showBilinmeyen() }
+        val gorulmemis = prefs.getInt("gorulmemisBilinmeyen", 0)
+btn(if (gorulmemis > 0) "🔴 Bilinmeyen Numaraları Gör ($gorulmemis yeni)" else "Bilinmeyen Numaraları Gör"){ showBilinmeyen() }
         btn("Favorilerimi Gör"){ showFav() }
                 card("Bugün rehberinde olmayan\n0 kişiden 0 çağrı aldın", "#FFFDE7")
         btn("🚨 112 Acil Ara"){ ara("112") }
@@ -416,6 +417,8 @@ content.addView(ekleBtn)
     }
 
     fun showBilinmeyen(){
+        prefs.edit().putInt("gorulmemisBilinmeyen", 0).apply()
+getSystemService(android.app.NotificationManager::class.java).cancel(1001)
         clear(); title("Bilinmeyen Numaralar")
         text("Numarayı tıkla WhatsApp'da gör. Diğer seçenekler için butonları kullan:")
         for(n in bilinmeyen){
