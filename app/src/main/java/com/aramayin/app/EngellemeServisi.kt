@@ -45,7 +45,17 @@ class EngellemeServisi : CallScreeningService() {
     val yeniSayi = prefs.getInt("gorulmemisBilinmeyen", 0) + 1
 prefs.edit().putInt("gorulmemisBilinmeyen", yeniSayi).apply()
 bildirimGoster(yeniSayi)
+val bugun = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+if (prefs.getString("bugunTarih", "") != bugun) {
+    prefs.edit().putString("bugunTarih", bugun)
+        .putStringSet("bugunKisiler", emptySet())
+        .putInt("bugunCagri", 0).apply()
 }
+val kisiler = prefs.getStringSet("bugunKisiler", emptySet())!!.toMutableSet()
+kisiler.add(numara)
+prefs.edit().putStringSet("bugunKisiler", kisiler)
+    .putInt("bugunCagri", prefs.getInt("bugunCagri", 0) + 1).apply()
+                }
             }
         }
 
