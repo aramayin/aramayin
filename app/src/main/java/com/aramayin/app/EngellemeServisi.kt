@@ -12,7 +12,11 @@ import android.telecom.CallScreeningService
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
-
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Intent
+import androidx.core.app.NotificationCompat
 class EngellemeServisi : CallScreeningService() {
     override fun onScreenCall(callDetails: Call.Details) {
         val numara = callDetails.handle?.schemeSpecificPart ?: ""
@@ -38,6 +42,9 @@ class EngellemeServisi : CallScreeningService() {
     val bilinmeyen = HashSet(prefs.getStringSet("bilinmeyen", emptySet()) ?: emptySet())
     bilinmeyen.add("Bilinmeyen|$numara")
     prefs.edit().putStringSet("bilinmeyen", bilinmeyen).apply()
+    val yeniSayi = prefs.getInt("gorulmemisBilinmeyen", 0) + 1
+prefs.edit().putInt("gorulmemisBilinmeyen", yeniSayi).apply()
+bildirimGoster(yeniSayi)
 }
             }
         }
@@ -59,7 +66,31 @@ class EngellemeServisi : CallScreeningService() {
                 null, null, null)?.use { it.moveToFirst() } ?: false
         } catch (e: Exception) { false }
     }
+private fun bildirimGoster(sayi: Int) {
+    val nm = getSystemService(NotificationManager::class.java)
+    val kanal = NotificationChannel(
+        "bilinmeyen", "Bilinmeyen Aramalar",
+        NotificationManager.IMPORTANCE_DEFAULT
+    )
+    nm.createNotificationChannel(kanal)
 
+    val intent = Intent(this, MainActivity::class.java)
+    val pi = PendingIntent.getActivity(
+        this, 0, intent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    val bildirim = NotificationCompat.Builder(this, "bilinmeyen")
+        .setSmallIcon(android.R.drawable.sym_call_incoming)
+        .setContentTitle("Bilinmeyen arama")
+        .setContentText("$sayi bilinmeyen arama alındı")
+        .setNumber(sayi)
+        .setContentIntent(pi)
+        .setAutoCancel(true)
+        .build()
+
+    nm.notify(1001, bildirim)
+}
     private fun bantGoster(yazi: String, renk: Int) {
         if (!Settings.canDrawOverlays(this)) return
         Handler(Looper.getMainLooper()).post {
