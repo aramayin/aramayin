@@ -281,7 +281,11 @@ fun rehbereEkle(numara:String){
         val gorulmemis = prefs.getInt("gorulmemisBilinmeyen", 0)
 btn(if (gorulmemis > 0) "🔴 Bilinmeyen Numaraları Gör ($gorulmemis yeni)" else "Bilinmeyen Numaraları Gör"){ showBilinmeyen() }
         btn("Favorilerimi Gör"){ showFav() }
-                card("Bugün rehberinde olmayan\n0 kişiden 0 çağrı aldın", "#FFFDE7")
+                val bugunStr = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+val ayniGun = prefs.getString("bugunTarih", "") == bugunStr
+val kisiSayi = if (ayniGun) prefs.getStringSet("bugunKisiler", emptySet())!!.size else 0
+val cagriSayi = if (ayniGun) prefs.getInt("bugunCagri", 0) else 0
+card("Bugün rehberinde olmayan\n$kisiSayi kişiden $cagriSayi çağrı aldın", "#FFFDE7")
         btn("🚨 112 Acil Ara"){ ara("112") }
         card("GÜNÜN UYARISI\nResmi numaralar dahil kimseye şifre, güvenlik kodu, onay kodu, banka şifrenizi, kart şifrenizi vermeyin!", "#E8F5E9")
     }
