@@ -9,6 +9,7 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -39,10 +40,61 @@ class MainActivity : AppCompatActivity() {
     return t.substring(0,4) + " " + t.substring(4,7) + " " + t.substring(7,9) + " " + t.substring(9,11)
 }
     var bilinmeyen = arrayListOf<String>()
+    fun gizlilikEkrani() {
+    val scroll = ScrollView(this)
+    val kutu = LinearLayout(this)
+    kutu.orientation = LinearLayout.VERTICAL
+    kutu.setPadding(48, 48, 48, 48)
+    scroll.addView(kutu)
 
+    val baslik = TextView(this)
+    baslik.text = "Aramayın'a Hoş Geldiniz"
+    baslik.textSize = 24f
+    baslik.setTypeface(null, Typeface.BOLD)
+    kutu.addView(baslik)
+
+    val yazi = TextView(this)
+    yazi.text = "\nUygulamanın çalışması için şu izinler gerekir:\n\n" +
+        "• Arama tarama rolü: Gelen aramayı kontrol edip engelleyebilmek için\n" +
+        "• Diğer uygulamaların üzerinde gösterme: Arama sırasında uyarı gösterebilmek için\n" +
+        "• Bildirim: Bilinmeyen arama geldiğinde haber vermek için\n\n" +
+        "Bu izinleri vermezseniz uygulama düzgün çalışmaz; aramalar kontrol edilemez ve engelleme yapılamaz.\n\n" +
+        "Numaralarınız ve listeleriniz sadece telefonunuzda saklanır, hiçbir sunucuya gönderilmez."
+    yazi.textSize = 16f
+    kutu.addView(yazi)
+
+    val onay = CheckBox(this)
+    onay.text = "Okudum, kabul ediyorum"
+    onay.textSize = 16f
+    kutu.addView(onay)
+
+    val kabul = Button(this)
+    kabul.text = "Kabul Ediyorum"
+    kabul.isEnabled = false
+    kabul.setOnClickListener {
+        prefs.edit().putBoolean("gizlilikKabul", true).apply()
+        recreate()
+    }
+    kutu.addView(kabul)
+
+    onay.setOnCheckedChangeListener { _, secili ->
+        kabul.isEnabled = secili
+    }
+
+    val cik = Button(this)
+    cik.text = "Kabul Etmiyorum"
+    cik.setOnClickListener { finish() }
+    kutu.addView(cik)
+
+    setContentView(scroll)
+}
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         prefs = getSharedPreferences("aramayin", MODE_PRIVATE)
+        if (!prefs.getBoolean("gizlilikKabul", false)) {
+    gizlilikEkrani()
+    return
+}
         favs = prefs.getStringSet("favs", mutableSetOf())!!.toMutableSet()
         val beyazKayitli = prefs.getStringSet("beyaz", null)
 if(beyazKayitli != null) beyaz = ArrayList(beyazKayitli)
