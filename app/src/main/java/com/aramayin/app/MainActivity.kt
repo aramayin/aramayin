@@ -433,12 +433,23 @@ getSystemService(android.app.NotificationManager::class.java).cancel(1001)
         showBilinmeyen()
     },
     {
-        beyaz.add("Bilinmeyen|" + numaraFormatla(n))
-        bilinmeyen.remove(n)
-        kaydet()
-        Toast.makeText(this, n + " beyaz listeye eklendi", Toast.LENGTH_SHORT).show()
-        showBilinmeyen()
-    },
+    val girdi = android.widget.EditText(this)
+    girdi.hint = "İsim yaz (boş bırakırsan Bilinmeyen)"
+    android.app.AlertDialog.Builder(this)
+        .setTitle("Beyaz Listeye Ekle")
+        .setMessage(n)
+        .setView(girdi)
+        .setPositiveButton("Ekle") { _, _ ->
+            val isim = girdi.text.toString().trim().ifEmpty { "Bilinmeyen" }
+            beyaz.add(isim + "|" + numaraFormatla(n))
+            bilinmeyen.remove(n)
+            kaydet()
+            Toast.makeText(this, isim + " beyaz listeye eklendi", Toast.LENGTH_SHORT).show()
+            showBilinmeyen()
+        }
+        .setNegativeButton("Vazgeç", null)
+        .show()
+},
     { rehbereEkle(n) },
     { ara(n) }
 )
