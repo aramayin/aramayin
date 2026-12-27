@@ -21,6 +21,8 @@ class EngellemeServisi : CallScreeningService() {
     override fun onScreenCall(callDetails: Call.Details) {
         val numara = callDetails.handle?.schemeSpecificPart ?: ""
         val son10 = numara.filter { it.isDigit() }.takeLast(10)
+        val rakamlar = numara.filter { it.isDigit() }
+val kisaResmi = rakamlar.length == 3 && rakamlar.startsWith("1")
         val prefs = getSharedPreferences("aramayin", MODE_PRIVATE)
         val kara = prefs.getStringSet("kara", emptySet()) ?: emptySet()
         val beyaz = prefs.getStringSet("beyaz", emptySet()) ?: emptySet()
@@ -29,8 +31,8 @@ class EngellemeServisi : CallScreeningService() {
             it.substringAfter("|").filter { c -> c.isDigit() }.takeLast(10) == son10
         }
 
-        val engelle = eslesiyor(kara)
-        if (!engelle && son10.isNotEmpty()) {
+        val engelle = eslesiyor(kara) && !kisaResmi
+        if (!engelle && son10.isNotEmpty() && !kisaResmi) {
             val beyazKayit = beyaz.firstOrNull {
                 it.substringAfter("|").filter { c -> c.isDigit() }.takeLast(10) == son10
             }
