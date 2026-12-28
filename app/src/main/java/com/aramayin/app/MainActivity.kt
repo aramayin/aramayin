@@ -515,7 +515,7 @@ fun formatNo(no: String): String {
 }
     fun showBeyaz(){
         clear(); title("Beyaz Liste")
-        text("Güvenli firmalar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
+        text("Güvenli Numaralar. Tıkla, ara. Silmek için sağdaki ❌ ye bas:")
         val listeKutu = LinearLayout(this)
 listeKutu.orientation = LinearLayout.VERTICAL
 content.addView(listeKutu)
@@ -579,7 +579,7 @@ altBar.addView(ekleBtn)
 
 fun showKara(){
     clear(); title("Kara Liste")
-    text("Bu numaralar engellenir ve Şüpheli Arama olarak gösterilir:")
+    text("Bu numaralar engellenir ve sizi arayamaz:")
 val ekleBtn = Button(this)
 ekleBtn.text = "+ Kara Listeye Ekle"
 ekleBtn.textSize = 18f
@@ -626,7 +626,7 @@ content.addView(ekleBtn)
         fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
         text("Beyaz listeden eklediğin, kişileri tıklayıp arayabilirsin:")
-        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir firmaya bas, Favorilere Ekle ye bas.")
+        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir nunara'ya tikla, Favorilere Ekle.")
         for(f in favs.sortedBy{ isimAl(it).lowercase() }){
     satir(isimAl(f) + "\n" + numaraAl(f),{ ara(numaraAl(f)) },{
         silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
