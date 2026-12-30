@@ -626,7 +626,7 @@ content.addView(ekleBtn)
         fun showFav(){
         clear(); title("Favoriler - Acil Rehberim")
         text("Beyaz listeden eklediğin, kişileri tıklayıp arayabilirsin:")
-        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir nunara'ya tikla, Favorilere Ekle.")
+        if(favs.isEmpty()) text("Henüz favori yok. Beyaz Listeden bir numara'ya tıkla, Favorilere Ekle.")
         for(f in favs.sortedBy{ isimAl(it).lowercase() }){
     satir(isimAl(f) + "\n" + numaraAl(f),{ ara(numaraAl(f)) },{
         silOnay("Favorilerden Çıkarılsın mı?", isimAl(f) + " favorilerden silinsin mi?"){
