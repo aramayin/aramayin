@@ -579,7 +579,7 @@ altBar.addView(ekleBtn)
 
 fun showKara(){
     clear(); title("Kara Liste")
-    text("Bu numaralar engellenir ve sizi arayamaz:")
+    text("Bu numaralar engellenir. Kara listeden çıkarırsanız belirsiz'e geçer:")
 val ekleBtn = Button(this)
 ekleBtn.text = "+ Kara Listeye Ekle"
 ekleBtn.textSize = 18f
