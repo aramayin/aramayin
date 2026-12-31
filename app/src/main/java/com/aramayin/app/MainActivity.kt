@@ -42,7 +42,6 @@ class MainActivity : AppCompatActivity() {
     "4443777" to "Amerikan Hastanesi",
     "4442552" to "Aras Kargo",
     "08502100888" to "Arçelik",
-    "4441804" to "Audi",
     "08502509999" to "AXA Sigorta",
     "4442298" to "Aytemiz",
     "08502226429" to "Başkent Doğalgaz",
