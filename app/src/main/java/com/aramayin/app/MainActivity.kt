@@ -28,7 +28,6 @@ class MainActivity : AppCompatActivity() {
     "08503332538" to "AJet",
     "183" to "Aile ve Sosyal Hizmetler",
     "4442525" to "Akbank",
-    "08502222525" to "Akbank",
     "4442727" to "Aksigorta",
     "4440128" to "Alarko Carrier",
     "4445666" to "Albaraka Türk",
