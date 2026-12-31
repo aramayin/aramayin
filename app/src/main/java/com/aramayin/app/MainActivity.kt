@@ -24,7 +24,6 @@ class MainActivity : AppCompatActivity() {
     var favs = mutableSetOf<String>()
     val kurumsalNumaralar = mapOf(
     "112" to "112 Acil",
-    "08508222001" to "A101",
     "4445544" to "Acıbadem",
     "08503332538" to "AJet",
     "183" to "Aile ve Sosyal Hizmetler",
