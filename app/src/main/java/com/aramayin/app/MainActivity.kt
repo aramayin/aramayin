@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
     "4442727" to "Aksigorta",
     "4440128" to "Alarko Carrier",
     "08502225666" to "Albaraka Türk",
-    "4442533" to "Alfemo",
+    "08502221030" to "Alfemo",
     "08503999999" to "Allianz",
     "4442578" to "Alpet",
     "08502250055" to "Alternatif Bank",
