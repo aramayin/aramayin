@@ -35,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     "08503999999" to "Allianz",
     "4442578" to "Alpet",
     "08502250055" to "Alternatif Bank",
+    "4440055" to "Alternatif Bank",
     "08502225550" to "Anadolubank",
     "08507240850" to "Anadolu Sigorta",
     "4441936" to "Ankara Sigorta",
