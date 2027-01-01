@@ -47,7 +47,6 @@ class MainActivity : AppCompatActivity() {
     "08502226429" to "Başkent Doğalgaz",
     "4440235" to "Baymak",
     "08502223399" to "Bellona",
-    "08503330004" to "BİM",
     "08502225521" to "Bimcell",
     "4442967" to "Boyner",
     "4446333" to "Bosch",
