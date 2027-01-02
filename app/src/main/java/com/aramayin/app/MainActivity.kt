@@ -175,7 +175,7 @@ class MainActivity : AppCompatActivity() {
     "05325320000" to "Superonline",
     "08502020202" to "Sürat Kargo",
     "08508080000" to "Sok Market",
-    "08502227878" to "Şekerbank",
+    "08502227878" to "Sekerbank",
     "4444855" to "Tarım Kredi KOOP",
     "4448850" to "Tavuk Dünyası",
     "4448233" to "TCDD",
